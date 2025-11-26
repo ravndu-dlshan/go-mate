@@ -1,35 +1,54 @@
+import React, { useEffect } from 'react';
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Feather } from '@expo/vector-icons';
+import { useColorScheme } from '@/hooks/useColorScheme';
+import { Colors } from '@/constants/Colors';
+import { useDispatch } from 'react-redux';
+import { setFavourites } from '@/store/slices/favouritesSlice';
+import { loadFavourites } from '@/services/storage';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+    const colorScheme = useColorScheme();
+    const dispatch = useDispatch();
 
-  return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
-  );
+    useEffect(() => {
+        // Load favourites on mount
+        loadFavourites().then((favs) => {
+            dispatch(setFavourites(favs));
+        });
+    }, []);
+
+    return (
+        <Tabs
+            screenOptions={{
+                tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+                headerShown: true,
+                tabBarStyle: {
+                    backgroundColor: Colors[colorScheme ?? 'light'].card,
+                },
+            }}
+        >
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title: 'Routes',
+                    tabBarIcon: ({ color }) => <Feather name="navigation" size={24} color={color} />,
+                }}
+            />
+            <Tabs.Screen
+                name="favourites"
+                options={{
+                    title: 'Favourites',
+                    tabBarIcon: ({ color }) => <Feather name="heart" size={24} color={color} />,
+                }}
+            />
+            <Tabs.Screen
+                name="profile"
+                options={{
+                    title: 'Profile',
+                    tabBarIcon: ({ color }) => <Feather name="user" size={24} color={color} />,
+                }}
+            />
+        </Tabs>
+    );
 }

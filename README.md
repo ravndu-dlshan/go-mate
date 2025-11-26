@@ -1,50 +1,137 @@
-# Welcome to your Expo app 👋
+# GoMate
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+GoMate is a React Native app built with Expo and Expo Router. It helps users browse and save routes, manage favorites, and view profile/settings. The project uses Redux Toolkit for state management and supports light/dark themes with a toggle.
 
-## Get started
+## Key features
 
-1. Install dependencies
+- File-based routing with `expo-router` (routes in `app/` directory)
+- Authentication flow (login/register) and guarded routes
+- List of routes with details screen
+- Save routes to favorites (persisted via app services)
+- Profile screen with a Dark Mode toggle (Redux-driven)
+- Themed UI components (`ThemedText`, `ThemedView`) based on `useColorScheme`
+- Uses `react-native-reanimated`, `react-native-gesture-handler`, and other Expo-friendly libraries
 
-   ```bash
-   npm install
-   ```
+## Repo structure (important files)
 
-2. Start the app
+- `app/` — Screens and route layout files
+- `components/` — Reusable UI components
+- `constants/` — Colors, theme constants, mock data
+- `hooks/` — Custom hooks (`useColorScheme`, `useThemeColor`, etc.)
+- `store/` — Redux store and slices
+- `services/` — API and storage helper functions
+- `assets/` — Fonts and images
 
-   ```bash
-   npx expo start
-   ```
+## Requirements
 
-In the output, you'll find options to open the app in a
+- Node.js (recommended v20+)
+- npm (comes with Node.js)
+- Android Studio (for Android emulator) or a physical Android device
+- Android SDK and platform-tools (adb)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Setup (Windows / PowerShell)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1. Clone the repo and install dependencies:
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+git clone <repo-url> go-mate
+cd "C:\Users\MSII\Desktop\React native\go-mate"
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Start the Expo dev server (clear cache recommended):
 
-## Learn more
+```powershell
+npx expo start -c
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Running on Android emulator (PowerShell)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Ensure Android SDK path is known (Android Studio -> SDK Manager) — typical path:
 
-## Join the community
+```
+C:\Users\<YourUser>\AppData\Local\Android\Sdk
+```
 
-Join our community of developers creating universal apps.
+2. Add SDK tools to your PowerShell session (replace with your SDK path):
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```powershell
+$env:ANDROID_SDK_ROOT = 'C:\Users\<YourUser>\AppData\Local\Android\Sdk'
+$env:Path = "$env:ANDROID_SDK_ROOT\platform-tools;$env:ANDROID_SDK_ROOT\emulator;" + $env:Path
+```
+
+3. List available AVDs and start the Pixel 2 emulator (or launch from Android Studio AVD Manager):
+
+```powershell
+emulator -list-avds
+emulator -avd Pixel_2_API_33   # use the AVD name shown by emulator -list-avds
+```
+
+4. Verify emulator is visible to adb:
+
+```powershell
+adb devices -l
+```
+
+5. With the emulator running, open the app from the Expo dev server (press `a` in the Metro terminal or run):
+
+```powershell
+npx expo start --android
+```
+
+Notes:
+
+- If `adb` or `emulator` commands are not recognized, ensure the SDK path used above is correct and that `platform-tools` and `emulator` folders exist.
+- If Expo cannot open the emulator automatically, open Expo Go inside the emulator (install via Play Store or `adb install`) and enter the URL shown by Metro.
+
+## Running on a physical Android device
+
+1. Enable Developer Options & USB debugging on your phone.
+2. Connect via USB and accept the debugging prompt on the phone.
+3. Run `adb devices` to confirm the device is visible.
+4. Start the Expo dev server and press `a` (or `npx expo start --android`).
+
+## Building a development client or standalone APK
+
+- Use EAS build to create a dev client or production APK/APK:
+
+```powershell
+# requires EAS CLI and project configured
+eas build --profile development --platform android
+```
+
+- Or run with native build (classic):
+
+```powershell
+npx expo prebuild
+npx expo run:android
+```
+
+## Configuration & environment notes
+
+- `babel.config.js` already includes `react-native-reanimated/plugin` as required (keep it last in `plugins`).
+- If you upgrade `expo` or `react-native`, check compatibility for `react-native-reanimated` and `react-native-worklets`.
+
+## Troubleshooting
+
+- Reanimated Babel plugin error ("workletNumber" or plugin exceptions):
+
+  - Ensure the plugin is added as `'react-native-reanimated/plugin'` in `babel.config.js` and not in `app.json` Expo `plugins`.
+  - Clear Metro cache: `npx expo start -c`.
+
+- Emulator not found / adb not recognized:
+
+  - Ensure Android SDK `platform-tools` is on PATH for PowerShell session.
+  - Use Android Studio AVD Manager to create and start an AVD.
+
+- Theming not updating when toggling Dark Mode:
+  - The Profile screen switch updates `auth.isDarkMode` in Redux. `useColorScheme` was updated to prefer this Redux setting.
+
+## Features & how they work (short)
+
+- Authentication: simple auth slice in `store/slices/authSlice.ts` (login/register actions and `isAuthenticated` flag)
+- Routes: main list in `app/(tabs)/index.tsx`, details in `app/details/[id].tsx`
+- Favourites: persisted in `services/storage.ts`, managed by `store/slices/favouritesSlice.ts`
+- Theme: `useColorScheme` (hooks) returns `'light' | 'dark'` and `app/_layout.tsx` wraps the app with `ThemeProvider`.
+
+

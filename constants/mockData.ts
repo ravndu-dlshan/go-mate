@@ -1,0 +1,148 @@
+import { TransportRoute } from '@/types';
+
+export const mockRoutes: TransportRoute[] = [
+    {
+        id: '1',
+        name: 'London Express',
+        destination: 'Manchester',
+        duration: '2h 30m',
+        price: '£45',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Fast and comfortable express train service connecting London to Manchester. Enjoy onboard Wi-Fi, comfortable seating, and refreshments available throughout your journey.',
+        schedule: ['06:00 AM', '09:00 AM', '12:00 PM', '03:00 PM', '06:00 PM', '09:00 PM'],
+    },
+    {
+        id: '2',
+        name: 'Coastal Route',
+        destination: 'Brighton',
+        duration: '1h 45m',
+        price: '£28',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Scenic coastal route offering breathtaking views of the English countryside. Perfect for day trips and weekend getaways with frequent departures.',
+        schedule: ['07:00 AM', '10:00 AM', '01:00 PM', '04:00 PM', '07:00 PM'],
+    },
+    {
+        id: '3',
+        name: 'Oxford Link',
+        destination: 'Oxford',
+        duration: '1h 15m',
+        price: '£22',
+        status: 'Active',
+        type: 'Bus',
+        description:
+            'Convenient and affordable bus service to the historic city of Oxford. Direct route with minimal stops ensuring a quick journey.',
+        schedule: ['06:30 AM', '08:30 AM', '11:00 AM', '02:00 PM', '05:00 PM', '08:00 PM'],
+    },
+    {
+        id: '4',
+        name: 'Cambridge Cruiser',
+        destination: 'Cambridge',
+        duration: '1h 30m',
+        price: '£25',
+        status: 'Active',
+        type: 'Bus',
+        description:
+            'Regular bus service to Cambridge with comfortable seating and air conditioning. Ideal for students and tourists visiting the university city.',
+        schedule: ['07:00 AM', '09:30 AM', '12:30 PM', '03:30 PM', '06:30 PM'],
+    },
+    {
+        id: '5',
+        name: 'Edinburgh Highland',
+        destination: 'Edinburgh',
+        duration: '4h 45m',
+        price: '£78',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Long-distance express service to Scotland\'s capital. Features first-class amenities, power outlets at every seat, and stunning highland views.',
+        schedule: ['06:00 AM', '10:00 AM', '02:00 PM', '06:00 PM'],
+    },
+    {
+        id: '6',
+        name: 'Birmingham Central',
+        destination: 'Birmingham',
+        duration: '1h 50m',
+        price: '£35',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'High-speed connection to Birmingham city center. Frequent departures throughout the day with excellent punctuality record.',
+        schedule: ['06:15 AM', '08:45 AM', '11:15 AM', '01:45 PM', '04:15 PM', '06:45 PM', '09:15 PM'],
+    },
+    {
+        id: '7',
+        name: 'Bristol Bay Express',
+        destination: 'Bristol',
+        duration: '2h 10m',
+        price: '£38',
+        status: 'Upcoming',
+        type: 'Train',
+        description:
+            'New express service launching soon! Will offer premium comfort and faster journey times to Bristol with state-of-the-art trains.',
+        schedule: ['07:00 AM', '11:00 AM', '03:00 PM', '07:00 PM'],
+    },
+    {
+        id: '8',
+        name: 'Liverpool Line',
+        destination: 'Liverpool',
+        duration: '2h 45m',
+        price: '£42',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Direct service to Liverpool with spacious seating and excellent onboard facilities. Popular route for both business and leisure travelers.',
+        schedule: ['06:30 AM', '09:30 AM', '12:30 PM', '03:30 PM', '06:30 PM'],
+    },
+    {
+        id: '9',
+        name: 'Leeds Express',
+        destination: 'Leeds',
+        duration: '2h 20m',
+        price: '£40',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Fast connection to Leeds with modern trains and comfortable seating. WiFi available throughout the journey for productivity on the go.',
+        schedule: ['06:45 AM', '09:45 AM', '12:45 PM', '03:45 PM', '06:45 PM'],
+    },
+    {
+        id: '10',
+        name: 'Cardiff Connection',
+        destination: 'Cardiff',
+        duration: '2h 30m',
+        price: '£44',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Comfortable journey to the Welsh capital with scenic views along the route. Features include bike storage and accessible facilities.',
+        schedule: ['07:30 AM', '10:30 AM', '01:30 PM', '04:30 PM', '07:30 PM'],
+    },
+    {
+        id: '11',
+        name: 'Bath Spa Route',
+        destination: 'Bath',
+        duration: '1h 55m',
+        price: '£32',
+        status: 'Active',
+        type: 'Bus',
+        description:
+            'Affordable bus service to the historic spa town of Bath. Comfortable coaches with ample luggage space for weekend trips.',
+        schedule: ['08:00 AM', '11:00 AM', '02:00 PM', '05:00 PM', '08:00 PM'],
+    },
+    {
+        id: '12',
+        name: 'York Voyager',
+        destination: 'York',
+        duration: '2h 15m',
+        price: '£39',
+        status: 'Active',
+        type: 'Train',
+        description:
+            'Popular route to historic York with reliable service and competitive pricing. Enjoy the journey through beautiful English countryside.',
+        schedule: ['06:00 AM', '09:00 AM', '12:00 PM', '03:00 PM', '06:00 PM', '09:00 PM'],
+    },
+];
